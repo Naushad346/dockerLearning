@@ -1,0 +1,21 @@
+# Node.js
+frontend/node_modules/
+frontend/npm-debug.log*
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.DS_Store
+
+# Generated output
+*.log

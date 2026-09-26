@@ -1,0 +1,16 @@
+{
+  "name": "dockerlearning-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express frontend for a Flask-backed contact form",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

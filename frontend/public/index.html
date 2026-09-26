@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f4ef">
+    <title>Fieldnotes | Get in touch</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+      :root {
+        color-scheme: light;
+        --ink: #202b28;
+        --muted: #66736d;
+        --paper: #f2f4ef;
+        --surface: #fffefa;
+        --line: #dce2d9;
+        --green: #285c4b;
+        --green-dark: #1b4438;
+        --coral: #d56c51;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image: radial-gradient(#cbd5ca 0.65px, transparent 0.65px);
+        background-size: 18px 18px;
+      }
+      .topbar {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 clamp(20px, 6vw, 88px);
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 254, 250, 0.82);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-family: "Manrope", sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--coral);
+        color: white;
+        font-size: 14px;
+      }
+      .top-note { color: var(--muted); font-size: 13px; }
+      main {
+        width: min(1080px, calc(100% - 40px));
+        min-height: calc(100vh - 72px);
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        align-items: center;
+        gap: clamp(44px, 9vw, 128px);
+        margin: 0 auto;
+        padding: 70px 0 86px;
+      }
+      .intro { animation: arrive 500ms ease-out both; }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 20px;
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before { width: 22px; height: 2px; background: var(--coral); content: ""; }
+      h1 {
+        max-width: 470px;
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(42px, 5vw, 66px);
+        font-weight: 600;
+        line-height: 1.05;
+      }
+      h1 span { color: var(--green); }
+      .intro-copy { max-width: 390px; margin: 22px 0 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+      .response-note { display: flex; align-items: center; gap: 12px; margin-top: 42px; color: var(--muted); font-size: 13px; }
+      .response-icon {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--coral);
+      }
+      .form-panel {
+        padding: clamp(26px, 4vw, 44px);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        box-shadow: 0 18px 50px rgba(37, 65, 53, 0.07);
+        animation: arrive 600ms 100ms ease-out both;
+      }
+      .form-panel h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: 22px; font-weight: 700; }
+      .form-panel > p { margin: 8px 0 28px; color: var(--muted); font-size: 14px; }
+      .field { margin-top: 19px; }
+      label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+      input, textarea {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        outline: none;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        transition: border-color 140ms ease, box-shadow 140ms ease;
+      }
+      input:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(40, 92, 75, 0.1); }
+      textarea { min-height: 118px; resize: vertical; }
+      button {
+        width: 100%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 24px;
+        border: 0;
+        border-radius: 3px;
+        background: var(--green);
+        color: white;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 140ms ease, transform 140ms ease;
+      }
+      button:hover { background: var(--green-dark); }
+      button:active { transform: translateY(1px); }
+      button:disabled { cursor: wait; opacity: 0.7; }
+      button svg { width: 17px; height: 17px; }
+      #result { min-height: 20px; margin: 13px 0 0; color: var(--green); font-size: 13px; line-height: 1.5; }
+      #result[data-error="true"] { color: #a33d2b; }
+      @keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @media (max-width: 720px) {
+        .topbar { height: 62px; }
+        .top-note { font-size: 12px; }
+        main { min-height: auto; grid-template-columns: 1fr; gap: 34px; padding: 58px 0 48px; }
+        h1 { max-width: 520px; font-size: clamp(42px, 11vw, 58px); }
+        .intro-copy { margin-top: 15px; }
+        .response-note { margin-top: 24px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Fieldnotes home"><span class="brand-mark">f</span> fieldnotes</a>
+      <span class="top-note">A little note goes a long way.</span>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Contact</p>
+        <h1 id="page-title">Good things start with <span>a hello.</span></h1>
+        <p class="intro-copy">Have a question, an idea, or just want to say hello? Send a note and it will find its way to us.</p>
+        <div class="response-note"><span class="response-icon" aria-hidden="true">&#8599;</span><span>We usually reply within one business day.</span></div>
+      </section>
+      <section class="form-panel" aria-labelledby="form-title">
+        <h2 id="form-title">Write us a note</h2>
+        <p>All fields are required.</p>
+        <form id="contact-form">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required maxlength="100" placeholder="Jane Smith">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="jane@example.com">
+          </div>
+          <div class="field">
+            <label for="message">Your message</label>
+            <textarea id="message" name="message" required maxlength="2000" placeholder="What would you like to talk about?"></textarea>
+          </div>
+          <button id="submit-button" type="submit">
+            <span>Send your message</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <p id="result" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+    <script>
+      const form = document.querySelector("#contact-form");
+      const result = document.querySelector("#result");
+      const button = document.querySelector("#submit-button");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        result.textContent = "";
+        result.removeAttribute("data-error");
+        button.disabled = true;
+        button.querySelector("span").textContent = "Sending...";
+
+        try {
+          const formData = Object.fromEntries(new FormData(form));
+          const response = await fetch("/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData),
+          });
+          const data = await response.json();
+          result.textContent = data.message || "Your message could not be sent.";
+          if (!response.ok || !data.success) result.dataset.error = "true";
+          else form.reset();
+        } catch (_error) {
+          result.textContent = "Something went wrong. Please try again.";
+          result.dataset.error = "true";
+        } finally {
+          button.disabled = false;
+          button.querySelector("span").textContent = "Send your message";
+        }
+      });
+    </script>
+  </body>
+</html>
