@@ -5,12 +5,16 @@
   "description": "Express frontend for a Flask-backed contact form",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test:e2e": "playwright test"
   },
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
     "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1"
   }
 }

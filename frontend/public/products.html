@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Shop the collection | Northstar Supply</title><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+  <body>
+    <div class="announcement" role="status">Welcome to the Northstar Supply Playwright practice store · Free delivery over $100</div>
+    <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Northstar Supply home"><span class="brand-mark">N</span><span>northstar<em>.</em></span></a><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/products.html" aria-current="page">Shop</a><a href="/contact.html">Contact</a></nav><span class="header-spacer"></span><input class="header-search" type="search" placeholder="Search the store" aria-label="Quick product search" data-testid="header-search"><div class="header-actions"><a class="header-icon cart-link" href="/cart.html" aria-label="Shopping cart">🛒<span class="cart-count" data-cart-count>0</span></a><a class="button secondary" href="/login.html">Sign in</a></div></div></header>
+    <main class="wrap main">
+      <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Shop</span></div>
+      <p class="eyebrow">The Northstar collection</p><h1 class="page-title">Find your next favorite.</h1><p class="page-lede">Explore practical tools for your everyday work. Filter, sort, search, and add products to your cart.</p>
+      <section class="toolbar" aria-label="Product filters">
+        <div class="toolbar-search"><label class="field-label" for="product-search">Search products</label><input id="product-search" name="query" class="field-input" type="search" placeholder="Try headphones or keyboard" data-testid="product-search"></div>
+        <div><label class="field-label" for="category-filter">Category</label><select class="field-select" id="category-filter" name="category"><option value="all">All categories</option><option value="Audio">Audio</option><option value="Accessories">Accessories</option></select></div>
+        <div><label class="field-label" for="sort-products">Sort by</label><select class="field-select" id="sort-products" name="sort"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name: A to Z</option></select></div>
+        <label class="filter-check"><input id="in-stock-only" type="checkbox" name="inStock"> In stock only</label>
+      </section>
+      <p id="result-count" class="page-lede" role="status" aria-live="polite"></p>
+      <section class="product-grid" id="product-grid" aria-label="Products"></section>
+    </main>
+    <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Northstar Supply · Sample storefront for E2E testing</span><div class="footer-links"><a href="/contact.html">Contact</a><a href="/login.html">Account</a></div></div></footer>
+  </body>
+</html>

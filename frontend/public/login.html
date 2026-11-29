@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in | Northstar Supply</title><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+  <body><div class="announcement" role="status">Welcome back to Northstar Supply</div>
+    <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Northstar Supply home"><span class="brand-mark">N</span><span>northstar<em>.</em></span></a><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/products.html">Shop</a><a href="/contact.html">Contact</a></nav><span class="header-spacer"></span><div class="header-actions"><a class="header-icon cart-link" href="/cart.html" aria-label="Shopping cart">🛒<span class="cart-count" data-cart-count>0</span></a></div></div></header>
+    <main class="wrap main auth-shell"><form class="auth-card" id="login-form" novalidate><p class="eyebrow">Your account</p><h1>Sign in to your account</h1><p>Access your profile and continue your sample shopping journey.</p><div class="demo-credentials"><strong>Demo account for testing</strong><br>Email: manager@example.com<br>Password: Playwright123!</div>
+      <div class="form-field"><label for="login-email">Email address</label><input class="field-input" id="login-email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com" data-testid="login-email"><span class="error-message" data-error-for="email"></span></div>
+      <div class="form-field"><label for="login-password">Password</label><input class="field-input" id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Enter your password" data-testid="login-password"><span class="error-message" data-error-for="password"></span></div>
+      <label class="filter-check" style="margin:11px 0"><input type="checkbox" name="remember"> Keep me signed in</label>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p><button class="button" type="submit" data-testid="login-submit">Sign in</button>
+      <div class="auth-links"><a href="#forgot-password" data-forgot-password>Forgot password?</a><a href="/products.html">Continue as guest</a></div>
+    </form></main>
+    <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Northstar Supply · Sample storefront for E2E testing</span><div class="footer-links"><a href="/contact.html">Need help?</a></div></div></footer>
+  </body>
+</html>

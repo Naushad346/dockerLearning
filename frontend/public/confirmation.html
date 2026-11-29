@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order confirmed | Northstar Supply</title><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+  <body><div class="announcement" role="status">Thanks for shopping with Northstar Supply</div>
+    <header class="site-header"><div class="wrap header-inner"><a class="brand" href="/" aria-label="Northstar Supply home"><span class="brand-mark">N</span><span>northstar<em>.</em></span></a><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/products.html">Shop</a><a href="/contact.html">Contact</a></nav><span class="header-spacer"></span><div class="header-actions"><a class="button secondary" href="/account.html">Your account</a></div></div></header>
+    <main class="wrap main auth-shell"><section class="auth-card" style="text-align:center"><span class="benefit-icon" style="margin:0 auto 15px;background:#e8f7f1;color:#249779;font-size:22px">✓</span><p class="eyebrow">Order confirmed</p><h1>Thanks for your order!</h1><p>Your demo order has been received and is being prepared.</p><div class="notice" id="order-confirmation" role="status" aria-live="polite"></div><a class="button" style="margin-top:18px" href="/products.html">Continue shopping</a></section></main>
+    <footer class="site-footer"><div class="wrap footer-inner"><span>© 2026 Northstar Supply · Sample storefront for E2E testing</span><div class="footer-links"><a href="/">Home</a><a href="/contact.html">Contact</a></div></div></footer>
+    <script>const order = JSON.parse(sessionStorage.getItem("demo-store-order") || "null"); const orderId = new URLSearchParams(location.search).get("order"); document.querySelector("#order-confirmation").textContent = order && order.id === orderId ? `Order ${order.id} · ${order.status} · Delivery ${order.deliveryDate}` : "This confirmation page is for demo orders created in this browser session.";</script>
+  </body>
+</html>
